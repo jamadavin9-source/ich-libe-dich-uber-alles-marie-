@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ich liebe dich Marie</title>
+<style>
+body{
+margin:0;overflow:hidden;height:100vh;
+display:flex;justify-content:center;align-items:center;
+font-family:Arial,sans-serif;
+background:#000;
+}
+.bg{
+position:fixed;inset:0;
+background:url('background.jpg') center top / contain no-repeat;
+animation:sway 10s ease-in-out infinite alternate;
+}
+.bg::after{
+content:'';position:absolute;inset:0;
+background:rgba(0,0,0,0.15);
+}
+@keyframes sway{
+from{transform:translateX(-15px) scale(1.02);}
+to{transform:translateX(15px) scale(1.08);}
+}
+.text{
+position:relative;
+z-index:5;
+font-size:4rem;
+font-weight:bold;
+color:white;
+text-align:center;
+text-shadow:0 0 15px white,0 0 40px pink,0 0 80px pink;
+animation:pulse 2s infinite alternate;
+}
+@keyframes pulse{
+from{transform:scale(1);}
+to{transform:scale(1.08);}
+}
+.heart,.flower{
+position:absolute;
+pointer-events:none;
+animation:float linear forwards;
+}
+@keyframes float{
+from{transform:translateY(110vh) rotate(0deg);opacity:1;}
+to{transform:translateY(-150px) rotate(360deg);opacity:0;}
+}
+.player{
+position:fixed;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+z-index:10;
+}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<div class="text">❤️ Ich liebe dich Marie ❤️</div>
+
+<div class="player">
+<audio autoplay loop controls>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<script>
+function createItem(){
+const e=document.createElement('div');
+e.className=Math.random()>0.5?'heart':'flower';
+e.innerHTML=Math.random()>0.5?'❤️':'🌹';
+e.style.left=Math.random()*window.innerWidth+'px';
+e.style.fontSize=(25+Math.random()*45)+'px';
+e.style.animationDuration=(5+Math.random()*5)+'s';
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),11000);
+}
+setInterval(createItem,120);
+</script>
+</body>
+</html>
